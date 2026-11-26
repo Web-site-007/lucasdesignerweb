@@ -1,6 +1,27 @@
 <!-- ⚠️ NOTA DE SEGURANÇA: IDs/contas abaixo foram REMOVIDOS do arquivo público por auditoria (29/ago).
 Todos os valores reais vivem em /public/.env (e no CREDENCIAIS-MESTRE) - nao re-escrever IDs aqui em texto puro. -->
 
+## ATUALIZADO 2026-11-26 — estado atual (o texto abaixo e historico)
+
+- **Versao da API: v26.** Teste com token valido em 26/11: v22 retornou HTTP 400;
+  v23, v24, v25 e v26 retornaram HTTP 200. `gads.sh` ja foi migrado para v26;
+  `testes.sh` continua legado (v22 + `.oauth-keys.json`).
+- **Developer token descontinuado em 09/09/2026.** O header `developer-token`
+  e opcional e ignorado pelo servidor. O nivel de acesso agora pertence ao
+  **projeto do Google Cloud**, nao ao token.
+- **Acesso a conta real: OK.** `customers:listAccessibleCustomers` e uma query
+  GAQL em conta de producao responderam HTTP 200 em 26/11. O "BASICO PENDENTE"
+  e o `DEVELOPER_TOKEN_NOT_APPROVED` registrados abaixo sao historicos (24/ago).
+- Contas acessiveis diretamente: 524-451-4027 (producao), 493-185-0309
+  (MCC "Lucas designer web", producao) e 650-846-6392 (conta de teste).
+- **Consent screen: IN PRODUCTION** (confirmado pelo usuario em 26/11). O
+  refresh token nao expira pela regra dos 7 dias do modo Testing.
+- **Onde estao as credenciais agora:** `~/.config/credenciais/pessoal/` (600) —
+  client ID/secret do client Web recriado (redirects `https://www.example.com/`
+  e Playground), refresh token gerado em 26/11 e developer token apenas como
+  referencia historica. O `/public/.env` e o `.oauth-keys.json` citados abaixo
+  nao existem mais. Use `google-ads-check.sh` para checar a saude das credenciais.
+
 # PROGRESSO — Google Ads (recomeço pelos meios oficiais · 23/ago)
 
 > Arquivo vivo: topo = onde paramos.
